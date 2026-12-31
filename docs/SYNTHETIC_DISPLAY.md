@@ -1,0 +1,17 @@
+# GEN-E synthetic display interchange v1
+
+**Proposed review interface.** The file format carries invented examples for display only. It neither represents a measured device nor provides any capability or authorization. The two consumers remain separate offline applications.
+
+## Envelope
+A canonical single-line ASCII JSON object (optional final LF), max 8,192 bytes, exact ordered keys: version (integer 1), kind ("synthetic_display"), evidence ("invented_example"), authority ("none"), timebase ("abstract_tick"), cost_model ("toy_credit_v1"), timeline (1–32 rows). A row has exact ordered fields tick, condition, offered_credits, used_credits, completed_items, illustrative_joules. Tick starts at zero and increments by one. Condition available/held/unknown is descriptive; held or unknown spends zero. Credits are integer abstract accounting, 0–16. Used ≤ offered and completed ≤ used. The invented cost rule is 2 illustrative J per used credit, bounded 0–32. This number is not measured energy, actual power, battery prediction, optical response, physical simulation, or a conversion from a real resource. No missing field, alternate version, extra field, duplicate, negative, noninteger, noncanonical number or alternate unit is accepted. No arbitrary URL, name, command, grant, device, credential, personal data or provenance identifier.
+ 
+The independently authored pure parser exposes parseSyntheticDisplay and a separate summary function. It returns a frozen display value or explicit refusal; even successful import has authority none. Consumers check size before reading a manually selected file, use strict UTF-8 decoding, discard previous display on failed import, and show "invented example — not measured". No auto-fetch, shared storage, auto import, persistent authority, or use of imported values in other application state. Do not silently coerce unknown or fall back to another version.
+
+## Consumer ownership
+- GenEWrist: read-only panel within an existing local display/settings surface; canonical 3 Identity + 6 Tools + 9 Refuge remains 18. No extra catalog module, Passport, WorldAdapter command, capability or XR behavior changes. Closing/resetting only discards this transient panel.
+- Opti-Eyes: independent read-only panel adjacent to the existing component-budget view; keep invented illustrative values visibly separate from existing hypothetical component arithmetic and user-reported evidence. Never feed these values into focus, confidence, permission, optical thresholds, mock packet controls, or SDK actions. Existing pinned SDK and mock protocol remain untouched. Close/reset clears display only.
+
+Both consume the same manually supplied invented example file using a locally bundled parser. No cross-origin state, transport, live session integration, hardware or deployment. Version 1 only; future unknown versions refuse and show existing application unchanged. Proposed license follows the destination projects' existing MIT license, subject to owner publication approval. These independently invented example files contain no third-party material.
+
+## Acceptance
+Run Node's built-in tests on this fixture; then verify each actual consumer's existing test/build/offline/SDK and accessibility requirements on its own isolated branch. Keep the existing 18 module count, grants/revocation and host separation intact. Use an explicit owner publication decision and any actual deployment gate; a passing local contract is not a released feature.
