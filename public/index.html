@@ -12,6 +12,7 @@
     <link rel="icon" href="./mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./synthetic-display-entry.mjs"></script>
   </head>
   <body data-theme="neon">
     <a class="skip" href="#main">Skip to the Field Engine</a>
@@ -284,6 +285,16 @@
             No progress is fetched from other sites automatically.
             Only explicitly imported data stays in this browser.</p>
         </section>
+        <details id="synthetic-display-panel" class="operator-passport-settings" aria-label="Invented synthetic display">
+          <summary>Invented synthetic display (read only)</summary>
+          <p>Optional local JSON example. Abstract credits and illustrative joules are not measured device data, not permission, and never affect existing controls.</p>
+          <label for="synthetic-display-file">Choose invented example JSON</label>
+          <input id="synthetic-display-file" data-display-file type="file" accept=".json,application/json">
+          <button type="button" data-display-clear>Clear display</button>
+          <p data-display-status role="status" aria-live="polite">No invented example loaded. Authority: none.</p>
+          <pre data-display-output style="white-space:pre-wrap;overflow-wrap:anywhere" aria-label="Read-only invented budget and status"></pre>
+        </details>
+
         <button id="reset-button" type="button" class="text-button">
           RESET LOCAL SETTINGS
         </button>
